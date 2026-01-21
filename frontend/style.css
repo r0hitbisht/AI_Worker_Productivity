@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0f172a;
+    color: white;
+    margin: 0;
+    padding: 40px;
+}
+
+.container { max-width: 1300px; margin: 0 auto; }
+
+header h1 { font-weight: 800; letter-spacing: -1px; display: flex; align-items: center; gap: 15px; }
+
+
+.factory-label {
+    font-weight: 700; 
+    color: #ffffff; 
+    font-size: 1.5rem; 
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.factory-card {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    margin-bottom: 40px;
+}
+
+.glow-text {
+    color: #38bdf8;
+    font-size: 5rem;
+    font-weight: 800;
+    text-shadow: 0 0 30px rgba(56, 189, 248, 0.6);
+    margin: 0;
+}
+
+.section-title {
+    font-weight: 700;
+    border-left: 6px solid #38bdf8;
+    padding-left: 20px;
+    font-size: 1.8rem;
+    color: #ffffff;
+}
+
+
+.card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover { transform: translateY(-10px); border-color: #38bdf8; }
+
+
+.card-header {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.card-header i {
+    background: rgba(56, 189, 248, 0.1);
+    padding: 10px;
+    border-radius: 50%;
+    color: #38bdf8;
+}
+
+
+.card p { color: #94a3b8; font-weight: 500; margin: 8px 0; }
+.card b { color: #ffffff; font-weight: 700; font-size: 1.1rem; }
+
+.bar-bg { background: #334155; height: 12px; border-radius: 10px; margin: 15px 0; }
+
+.fill {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    transition: width 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.station-bar { background: linear-gradient(90deg, #fbbf24, #f59e0b) !important; }

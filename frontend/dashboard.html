@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Factory Monitor Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+            <h1><i class="fas fa-microchip" style="color:#38bdf8"></i> AI Factory Monitor</h1>
+            <div class="filter-box">
+                <select id="viewFilter" onchange="renderData()" style="padding:10px 20px; border-radius:12px; background:#1e293b; color:white; border:1px solid #334155; font-weight:600;">
+                    <option value="all">Full Analytics View</option>
+                    <option value="workers">Worker Performance</option>
+                    <option value="stations">Station Status</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="factory-card">
+            <div class="factory-label">Overall Factory Health</div>
+            <p id="factory-val" class="glow-text">--</p>
+        </div>
+
+        <div id="worker-section">
+            <h2 class="section-title"><i class="fas fa-users-gear"></i> Worker Performance (UPH)</h2>
+            <div id="workers" class="grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;"></div>
+        </div>
+
+        <div id="station-section" style="margin-top: 50px;">
+            <h2 class="section-title"><i class="fas fa-charging-station"></i> Workstation Occupancy</h2>
+            <div id="stations" class="grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;"></div>
+        </div>
+    </div>
+
+    <script>
+        let rawData = null;
+        async function updateDashboard() {
+            try {
+                const res = await fetch("http://127.0.0.1:8000/metrics");
+                rawData = await res.json();
+                renderData();
+            } catch (e) { console.log("Connection lost..."); }
+        }
+
+        function renderData() {
+            if (!rawData) return;
+            const filter = document.getElementById("viewFilter").value;
+            document.getElementById("factory-val").innerText = rawData.factory_health + "%";
+
+            // Worker Cards - Added Circular Icons and Bold Text
+            let wHTML = "";
+            rawData.worker_metrics.forEach(w => {
+                wHTML += `
+                    <div class="card">
+                        <div class="card-header"><i class="fas fa-user-tie"></i> ${w.name}</div>
+                        <p>Total Units: <b>${w.units}</b></p>
+                        <p>UPH Rate: <b>${w.uph}</b>/hr</p>
+                        <div class="bar-bg"><div class="fill" style="width:${w.efficiency}%"></div></div>
+                        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.8rem;">
+                            <span>EFFICIENCY</span><span>${w.efficiency}%</span>
+                        </div>
+                    </div>`;
+            });
+            document.getElementById("workers").innerHTML = wHTML;
+
+            // Station Cards - Added Bold Indicators
+            let sHTML = "";
+            rawData.station_metrics.forEach(s => {
+                sHTML += `
+                    <div class="card">
+                        <div class="card-header"><i class="fas fa-desktop"></i> Station ${s.id}</div>
+                        <p>Status: <b style="color:#fbbf24">Active</b></p>
+                        <div class="bar-bg"><div class="fill station-bar" style="width:${s.utilization}%"></div></div>
+                        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.8rem;">
+                            <span>OCCUPANCY</span><span>${s.utilization}%</span>
+                        </div>
+                    </div>`;
+            });
+            document.getElementById("stations").innerHTML = sHTML;
+
+            document.getElementById("worker-section").style.display = (filter === "stations") ? "none" : "block";
+            document.getElementById("station-section").style.display = (filter === "workers") ? "none" : "block";
+        }
+        setInterval(updateDashboard, 3000);
+        updateDashboard();
+    </script>
+</body>
+</html>
