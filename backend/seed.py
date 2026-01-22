@@ -24,7 +24,7 @@ def seed_data():
 
     db.commit()
     db.close()
-    print("✅ Database refreshed with 6 Workers & Stations!")
+    print(" Database refreshed with 6 Workers & Stations!")
 
 if __name__ == "__main__":
     seed_data()
