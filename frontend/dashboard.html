@@ -39,7 +39,7 @@
         let rawData = null;
         async function updateDashboard() {
             try {
-                const res = await fetch("https://ai-worker-productivity.onrender.com");
+                const res = await fetch("https://ai-worker-productivity.onrender.com/metrics");
                 rawData = await res.json();
                 renderData();
             } catch (e) { console.log("Connection lost..."); }
